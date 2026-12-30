@@ -50,7 +50,7 @@ function compare(kind){
  <label>Class time<select id=time><option value="">Any time</option><option value="weekend">Weekend start</option><option value="weekday">Weekday start</option><option value="pm">3 pm or later</option></select></label>
  <label>Max AUD<input id=max type=number min=0 placeholder="Any"></label>
  <label>Sort by<select id=sort><option value=date>Earliest</option><option value=price>Lowest price</option></select></label><label>Results<select id=scope><option value="">All starts</option><option value="best">One per provider and location</option></select></label></form>
- <div id=unpriced></div><div id=fees></div><div id=info></div><div id=picks></div><div class=line><h3 aria-live="polite" id=total></h3><button class=lite onclick="byId('filters').reset();paint()">Reset filters</button></div><div id=list></div>
+ <p class=muted>Course links can include a random referral code. <a href="https://fangj01-syd.github.io/fieldwork-australia/about.html">Privacy details</a> · <a href="https://fangj01-syd.github.io/fieldwork-australia/partners.html">For providers</a></p><div id=unpriced></div><div id=fees></div><div id=info></div><div id=picks></div><div class=line><h3 aria-live="polite" id=total></h3><button class=lite onclick="byId('filters').reset();paint()">Reset filters</button></div><div id=list></div>
  <details class=box id=health><summary>Provider links and update status</summary><div id=sources></div></details>`)
  byId('filters').oninput=()=>paint()
  paint()
@@ -60,7 +60,7 @@ function note(r){if(r.key==='r66')return 'Advertised start · confirm finish and
 }
 function sid(r){return r.key+'|'+r.stamp}
 function dates(r){return dayLabel(r.date)+(r.date===r.end?'':' – '+dayLabel(r.end))+' '+r.end.slice(0,4)}
-function visit(r){return '<a class="visit" href="'+r.s.url+'" target="_blank" rel="noopener noreferrer" onclick="eventLog(\'provider\',\''+r.key+'\',\''+r.stamp+'\')">View course ↗</a>'}
+function visit(r){return '<a class="visit" data-feed="'+r.key+'" data-date="'+r.date+'" href="'+r.s.url+'" target="_blank" rel="noopener noreferrer" onclick="eventLog(\'provider\',\''+r.key+'\',\''+r.stamp+'\')">View course ↗</a>'}
 function toggle(id){
  if(selected.has(id))selected.delete(id)
  else if(selected.size<3)selected.add(id)
@@ -224,7 +224,7 @@ function unpricedDates(feeds,get,status){
    if(r.price!==null||!(Date.parse(r.stamp)>Date.now())||get('from')&&r.date<get('from')||get('until')&&r.date>get('until'))continue
    const weekend=[0,6].includes(new Date(r.date+'T12:00').getDay())
    if(!({'':true,weekend,weekday:!weekend,pm:r.start>='15:00'}[get('time')]))continue
-   rows.push('<p class=row><a target=_blank rel=noopener href="'+s.url+'">'+s.name+' ↗</a> · '+s.suburb+' · '+s.state+'<br>'+dates(r)+' · '+timeRange(r)+'</p>')
+   rows.push('<p class=row><a data-feed="'+Object.keys(COURSES.feeds).find(k=>COURSES.feeds[k]===s)+'" data-date="'+r.date+'" target=_blank rel=noopener href="'+s.url+'">'+s.name+' ↗</a> · '+s.suburb+' · '+s.state+'<br>'+dates(r)+' · '+timeRange(r)+'</p>')
    if(get('scope')==='best')break
   }
  }
@@ -407,14 +407,14 @@ function estimateCosts(items){
 }
 function otherFees(feeds,get,status){
  const q=feeds.filter(s=>s.quote&&status(s)==='Checked'&&(!get('loc')||s.suburb===get('loc'))&&(!get('max')||s.quote<=Number(get('max')))).sort((a,b)=>a.quote-b.quote)
- byId('fees').innerHTML=q.length?'<details class=box '+(get('loc')||region?'open':'')+'><summary style="cursor:pointer;font-weight:700">Compare '+q.length+' more advertised fees · dates unconfirmed</summary><p>Location and budget filters apply. These fees have no verified start time. Check availability, eligibility and extras.</p>'+q.map(s=>'<div class=row><div class=line><b>'+s.name+' · '+s.suburb+' · '+s.state+'</b><strong>'+(s.note.startsWith('From')?'From ':'')+'$'+s.quote+'</strong></div><p>'+s.address+' · '+s.note+'</p><a class=visit href="'+s.url+'" target=_blank rel="noopener noreferrer">Check dates ↗</a></div>').join('')+'</details>':''
+ byId('fees').innerHTML=q.length?'<details class=box '+(get('loc')||region?'open':'')+'><summary style="cursor:pointer;font-weight:700">Compare '+q.length+' more advertised fees · dates unconfirmed</summary><p>Location and budget filters apply. These fees have no verified start time. Check availability, eligibility and extras.</p>'+q.map(s=>'<div class=row><div class=line><b>'+s.name+' · '+s.suburb+' · '+s.state+'</b><strong>'+(s.note.startsWith('From')?'From ':'')+'$'+s.quote+'</strong></div><p>'+s.address+' · '+s.note+'</p><a class=visit data-feed="'+Object.keys(COURSES.feeds).find(k=>COURSES.feeds[k]===s)+'" href="'+s.url+'" target=_blank rel="noopener noreferrer">Check dates ↗</a></div>').join('')+'</details>':''
 }
 function route(){
  if(single)section=['home','lf','wc','about'].includes(location.hash.slice(1))?location.hash.slice(1):'home'
  active=null
  if(section==='home')home()
  else if(section==='about'){if(single)show(byId('method').innerHTML)}
- else compare(section)
+ else if(section!=='partners')compare(section)
  if(section==='about'&&byId('regulators'))byId('regulators').innerHTML=regulatorList()
  byId('wrong').textContent='Mistakes · '+currentMistakes().length
 }
@@ -424,3 +424,44 @@ if(single){
 }
 document.addEventListener('click',e=>{const a=e.target.closest('a');if(a&&a.getAttribute('href')===pageLink(section)){e.preventDefault();route()}})
 route()
+
+const fieldworkAPI='https://fieldwork-referrals.jianming-fang.workers.dev'
+const production=location.origin==='https://fangj01-syd.github.io'&&location.pathname.startsWith('/fieldwork-australia/')
+function submitEvent(path,data){
+ return fetch(fieldworkAPI+path,{method:'POST',credentials:'omit',referrerPolicy:'no-referrer',keepalive:true,headers:{'Content-Type':'text/plain;charset=UTF-8'},body:JSON.stringify(data)})
+}
+function trackCourse(event){
+ const a=event.target.closest('a[data-feed]')
+ if(!a||!production||event.defaultPrevented||event.button>1||navigator.globalPrivacyControl||navigator.doNotTrack==='1')return
+ const feed=a.dataset.feed,s=window.COURSES?.feeds[feed]
+ if(!s)return
+ const url=new URL(s.url)
+ const ref='FW-'+crypto.randomUUID().replaceAll('-','').slice(0,20).toUpperCase()
+ const placement=a.closest('#picks')?'shortlist':a.closest('#fees')?'fee':a.closest('#unpriced')?'dates':'schedule'
+ url.searchParams.set('fw_ref',ref)
+ if(!url.searchParams.has('utm_source'))url.searchParams.set('utm_source','fieldwork')
+ if(!url.searchParams.has('utm_medium'))url.searchParams.set('utm_medium','referral')
+ a.href=url.href
+ setTimeout(()=>a.href=s.url,50)
+ submitEvent('/click',{feed,ref,placement,date:a.dataset.date||''}).catch(()=>{})
+}
+document.addEventListener('click',trackCourse)
+document.addEventListener('auxclick',trackCourse)
+const partner=document.getElementById('partnerForm')
+if(partner){
+ const btn=partner.querySelector('button'),msg=document.getElementById('sent')
+ btn.disabled=!production
+ if(!production)msg.textContent='Use the live Fieldwork website to submit an enquiry.'
+ partner.addEventListener('submit',async ev=>{
+  ev.preventDefault()
+  if(btn.disabled||!production)return
+  const data=Object.fromEntries(new FormData(partner))
+  data.consent=partner.elements.consent.checked
+  btn.disabled=true;msg.textContent='Sending…'
+  try{
+   const res=await submitEvent('/partners',data)
+   if(!res.ok||!(await res.json()).received)throw Error()
+   partner.reset();msg.textContent='Thanks. We received your enquiry. No agreement has been created.'
+  }catch{msg.textContent='We could not confirm receipt. Check your details and try again shortly.';btn.disabled=false}
+ })
+}

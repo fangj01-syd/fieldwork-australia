@@ -49,3 +49,11 @@ progress{width:100%;height:8px;accent-color:#176551;margin:7px 0 14px}
 .guideLinks{display:flex;gap:10px;flex-wrap:wrap;font-size:14px;margin-top:7px}
 .area>div{min-width:0;max-width:100%}
 
+.partner h1{font-size:clamp(36px,6vw,60px);line-height:1.05;letter-spacing:-.035em}
+.partner .box{margin:24px 0;padding:clamp(18px,4vw,36px)}
+.partner h2:first-child{margin-top:0}
+.partner label:not([hidden]){display:block;font-weight:650;margin:18px 0}
+.partner input:not([type=checkbox]),.partner select{display:block;width:100%;min-width:0;padding:12px;font:inherit;background:white;color:#123d36;border:1px solid #90aba0;border-radius:8px;margin-top:6px}
+.partner input[type=checkbox]{width:20px;height:20px;vertical-align:middle;accent-color:#14634e}
+.partner button{width:100%}.partner #sent{font-weight:bold}
+.providerLink{display:inline-block;font-weight:700;padding:10px 0}
