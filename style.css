@@ -177,16 +177,24 @@ progress{appearance:none;border:none;border-radius:8px;overflow:hidden;backgroun
 .reader caption{font-size:14px;color:var(--slate);padding:8px 0;text-align:left}
 .reader td,.reader th{text-align:center;border-bottom:1px solid var(--line);padding:10px 4px}
 .reader th:first-child{text-align:left}.reader thead,.reader td:has(strong){background:#e0f2ff}
-.reader blockquote,.reader details,.pair>div,#loQuiz fieldset p,#loScore:not(:empty){background:#e8f4ff;margin:0;padding:16px;border-radius:15px}
+.reader blockquote,.reader details,.pair>div{background:#e8f4ff;margin:0;padding:16px;border-radius:15px}
 .reader summary{cursor:pointer;color:var(--link);font-weight:650}
 .reader details p,.pair p{margin:8px 0 0}.pair>div:nth-child(2){background:#ddf7f6}
 .moreReading{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:14px;margin:14px 4px;font-weight:600}
-#loQuiz fieldset{min-width:0;border:0;padding:0;margin:26px 0}
-#loQuiz legend{font-weight:680;margin-bottom:6px;padding:0}
-#loQuiz label{display:flex;gap:10px;align-items:flex-start;background:white;color:var(--ink);border-radius:14px;border:1px solid var(--line);margin-bottom:7px;padding:11px;font-size:16px;font-weight:450;cursor:pointer}
-#loQuiz input{width:18px;height:18px;flex:none;margin:4px 0;accent-color:var(--link)}
-#loQuiz label:has(:checked){background:#eef6ff;border-color:var(--link)}
-#loQuiz [hidden]{display:none}
+.loCard,.loProgress{background:linear-gradient(120deg,#e8f4ff,#d6f9f5);color:var(--ink);padding:18px 22px;border-radius:20px}
+.loCard{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;margin:0 0 20px;gap:8px 18px;text-decoration:none;font-size:15px}
+.loCard strong,.loTile small,.loRecord b{display:block}
+#loTopics section{margin-top:26px}
+.loCard strong{font-size:21px;letter-spacing:-.03em}.loCard b,.loTile>span:first-child{color:var(--link)}
+.loCard:hover b{text-decoration:underline}.loProgress small{display:block;margin:7px 0}
+.loGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:15px 0 26px}
+.loTile{display:flex;align-items:center;gap:10px;padding:13px;text-align:left;line-height:1.3}
+.loTile>span:first-child{font-size:14px;font-weight:700}.loTile small{font-weight:450;margin-top:5px}
+.loRecord{margin:16px 0 22px;background:#f3f8ff;border:1px solid #c8dbf4;border-radius:17px;overflow:hidden}
+.loRecord figcaption{padding:12px 15px;background:#e2efff}.loRecord dl{margin:0}
+.loRecord dl div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.65fr);border-top:1px solid #d7e4f4;gap:10px;padding:10px 15px;font-size:15px;overflow-wrap:anywhere}
+.loRecord dt{font-weight:650}.loRecord dd{margin:0}
+@media(max-width:590px){.loGrid{grid-template-columns:1fr}.loCard,.loProgress{padding:14px}.loRecord dl div{font-size:14px;padding:10px}.loCard{display:grid}}
 @media(max-width:900px){header nav a{padding-inline:7px}#wrong{margin-left:3px}.reading{grid-template-columns:1fr}.reading aside{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}}
 @media(max-width:670px){.readGrid,.reading aside,.pair{grid-template-columns:minmax(0,1fr)}.reader table{font-size:14px}.reader td,.reader th{padding:9px 2px}.reader td button{padding:6px 2px;font-size:12px}.reader{margin-top:20px}}
 @media(max-width:440px){header nav a,#wrong{padding:8px 4px;font-size:12px;margin:0}}
