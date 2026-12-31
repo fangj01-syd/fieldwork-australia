@@ -185,6 +185,20 @@ progress{appearance:none;border:none;border-radius:8px;overflow:hidden;backgroun
 .loCard{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;margin:0 0 20px;gap:8px 18px;text-decoration:none;font-size:15px}
 .loCard strong,.loTile small,.loRecord b{display:block}
 #loTopics section{margin-top:26px}
+.studyCards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.studyCards .loCard{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 10px;font-size:14px;padding:14px 20px}
+.studyCards .loCard b{grid-area:1 / 2 / 3 / 3}
+.studyCards .loCard:nth-child(2){background:linear-gradient(115deg,#fffaff,#dce7ff 74%,#f2efff)}
+.rsaArea{display:block;font-weight:650;margin-bottom:6px}
+.rsaArea select{display:block;width:100%;font:inherit;font-size:16px;padding:11px;background:#f3f8ff;border:1px solid #b6cbe6;border-radius:13px;margin-top:6px;color:var(--ink)}
+#rsaTopics .loProgress{margin-top:18px}
+#rsaTopics .rsaNext{margin:12px 0;width:100%;color:var(--link)}
+#rsaTopics .rsaBlock{margin:10px 0;border:1px solid var(--line);padding:8px 15px;background:#f5f9ff}
+.rsaBlock summary small{font-weight:500;display:block}
+#rsaProvider p{margin:0}#rsaProvider:empty{display:none}
+.rsaBlock .loGrid{margin-bottom:10px}
+@media(max-width:910px){.studyCards{gap:10px}.studyCards .loCard{display:flex;align-content:space-between}}
+@media(max-width:670px){.studyCards{grid-template-columns:1fr;gap:0}.studyCards .loCard{margin-bottom:12px;padding:13px 15px}.studyCards .loCard strong{font-size:19px}.studyCards .loCard b{font-size:13px}.studyCards .loCard small{letter-spacing:.06em}}
 .loCard strong{font-size:21px;letter-spacing:-.03em}.loCard b,.loTile>span:first-child{color:var(--link)}
 .loCard:hover b{text-decoration:underline}.loProgress small{display:block;margin:7px 0}
 .loGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:15px 0 26px}
