@@ -160,3 +160,35 @@ progress{appearance:none;border:none;border-radius:8px;overflow:hidden;backgroun
  body::before,.prism,.cover::before{display:none}body{background:#f5f9ff}
  header,.panel,.area,.quickCourses>a,.quickCourses>button,.box,.slot,.filters,.method,#tabs{background:white;backdrop-filter:none;-webkit-backdrop-filter:none;border-color:#7a94b2;box-shadow:none}.marketStats{background:#103d75}
 }
+
+.readGrid,.reading,.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.readGrid .readCard,.reader .box{margin:0;padding:clamp(16px,3vw,30px);background:linear-gradient(130deg,#fffffff5,#f5fbfff0);overflow-wrap:anywhere}
+.readCard{display:block;color:var(--ink);text-decoration:none;line-height:1.55}
+.readCard h2{margin:8px 0;font-size:24px;line-height:1.2}
+.readCard:hover h2{color:var(--link);text-decoration:underline}
+.reader{margin-top:30px}.reader .hero{margin-top:18px}.reader .hero p{max-width:70ch}
+.reading{grid-template-columns:minmax(0,2fr) minmax(0,1fr);align-items:start;line-height:1.6}
+.reading h2{margin:26px 0 12px;line-height:1.2;font-size:23px}
+.reading h2:first-child,.lesson>p:first-child{margin-top:0}
+.reading aside,.readingLinks{display:grid;gap:14px;min-width:0}
+.readingLinks h2,.readingLinks ul{margin:0}
+.reading li{margin-bottom:10px}.reading ul,.reading ol{padding-left:21px}
+.reader table{border-collapse:collapse;width:100%;margin:14px 0;font-variant-numeric:tabular-nums}
+.reader caption{font-size:14px;color:var(--slate);padding:8px 0;text-align:left}
+.reader td,.reader th{text-align:center;border-bottom:1px solid var(--line);padding:10px 4px}
+.reader th:first-child{text-align:left}.reader thead,.reader td:has(strong){background:#e0f2ff}
+.reader blockquote,.reader details,.pair>div,#loQuiz fieldset p,#loScore:not(:empty){background:#e8f4ff;margin:0;padding:16px;border-radius:15px}
+.reader summary{cursor:pointer;color:var(--link);font-weight:650}
+.reader details p,.pair p{margin:8px 0 0}.pair>div:nth-child(2){background:#ddf7f6}
+.moreReading{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:14px;margin:14px 4px;font-weight:600}
+#loQuiz fieldset{min-width:0;border:0;padding:0;margin:26px 0}
+#loQuiz legend{font-weight:680;margin-bottom:6px;padding:0}
+#loQuiz label{display:flex;gap:10px;align-items:flex-start;background:white;color:var(--ink);border-radius:14px;border:1px solid var(--line);margin-bottom:7px;padding:11px;font-size:16px;font-weight:450;cursor:pointer}
+#loQuiz input{width:18px;height:18px;flex:none;margin:4px 0;accent-color:var(--link)}
+#loQuiz label:has(:checked){background:#eef6ff;border-color:var(--link)}
+#loQuiz [hidden]{display:none}
+@media(max-width:900px){header nav a{padding-inline:7px}#wrong{margin-left:3px}.reading{grid-template-columns:1fr}.reading aside{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}}
+@media(max-width:670px){.readGrid,.reading aside,.pair{grid-template-columns:minmax(0,1fr)}.reader table{font-size:14px}.reader td,.reader th{padding:9px 2px}.reader td button{padding:6px 2px;font-size:12px}.reader{margin-top:20px}}
+@media(max-width:440px){header nav a,#wrong{padding:8px 4px;font-size:12px;margin:0}}
+@media(max-width:365px){header nav a,#wrong{padding-inline:2px;font-size:11px}.reader table{font-size:12px}}
+@media print{header,footer,.reader aside,.crumb{display:none}.reading{display:block}.reader .box{box-shadow:none;background:white}}
