@@ -1,2 +1,3 @@
 User-agent: *
 Allow: /
+Sitemap: https://fangj01-syd.github.io/fieldwork-australia/sitemap.xml
