@@ -213,4 +213,9 @@ progress{appearance:none;border:none;border-radius:8px;overflow:hidden;backgroun
 @media(max-width:670px){.readGrid,.reading aside,.pair{grid-template-columns:minmax(0,1fr)}.reader table{font-size:14px}.reader td,.reader th{padding:9px 2px}.reader td button{padding:6px 2px;font-size:12px}.reader{margin-top:20px}}
 @media(max-width:440px){header nav a,#wrong{padding:8px 4px;font-size:12px;margin:0}}
 @media(max-width:365px){header nav a,#wrong{padding-inline:2px;font-size:11px}.reader table{font-size:12px}}
+.healthCase,.healthNotice{border:1px solid #ffffffbd;border-radius:18px;margin:12px 0 18px;padding:15px 18px;background:linear-gradient(110deg,#e1f4ffed,#f5f8ffec);color:#15335c;line-height:1.5;box-shadow:0 3px 15px #1632640d}
+.healthCase b{font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:#245b93}
+.healthCase p,.lesson .healthNotice p{margin:4px 0 0;color:inherit}
+.healthNotice{background:linear-gradient(110deg,#fff4dd,#fffaf2);color:#643f0c;margin-top:0}
+.healthNotice p{font-size:14px}
 @media print{header,footer,.reader aside,.crumb{display:none}.reading{display:block}.reader .box{box-shadow:none;background:white}}
